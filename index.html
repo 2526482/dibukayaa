@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nabila ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            transition: all 1s ease;
+        }
+
+        /* Section Styles */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Opening Section */
+        .opening-section {
+            background: linear-gradient(135deg, #2c1810, #1a0f0a);
+            color: #fff;
+        }
+
+        .opening-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 2s ease forwards;
+        }
+
+        /* Gift Box Section */
+        .gift-section {
+            background: linear-gradient(135deg, #2c1810, #1a0f0a);
+            flex-direction: column;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            transform: scale(0);
+            animation: scaleIn 1s ease forwards;
+            animation-delay: 3s;
+        }
+
+        .gift-box-base {
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(45deg, #ff6b9d, #f8bbd9);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .gift-box-lid {
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(45deg, #ff8fab, #ffc1cc);
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            top: -20%;
+            transition: all 0.8s ease;
+            transform-origin: bottom;
+        }
+
+        .gift-box-ribbon-v {
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ffd700, #ffed4e);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gift-box-ribbon-h {
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            position: absolute;
+            top: 30%;
+        }
+
+        .gift-box-bow {
+            width: 60px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gift-box-bow::before,
+        .gift-box-bow::after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: #ffd700;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+        }
+
+        .gift-box-bow::before {
+            left: -10px;
+        }
+
+        .gift-box-bow::after {
+            right: -10px;
+        }
+
+        .gift-box.opened .gift-box-lid {
+            transform: rotateX(-100deg);
+        }
+
+        .gift-instruction {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 4s;
+        }
+
+        /* Birthday Message Section */
+        .birthday-section {
+            background: linear-gradient(135deg, #ffc1cc, #ff8fab, #ff6b9d);
+            display: none;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .birthday-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .birthday-message {
+            font-size: 1.5rem;
+            color: #fff;
+            max-width: 800px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Slideshow Section */
+        .slideshow-section {
+            background: linear-gradient(135deg, #f8bbd9, #ffc1cc);
+            display: none;
+            flex-direction: column;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            display: none;
+            text-align: center;
+        }
+
+        .slide.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        .slide img {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .slide-caption {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-top: 20px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Final Section */
+        .final-section {
+            background: linear-gradient(135deg, #1a0f2e, #2d1b69);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        .final-message {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ffc1cc, #ff8fab);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .modal h2 {
+            font-family: 'Pacifico', cursive;
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .modal p {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Floating Envelope Button */
+        .envelope-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #ff6b9d, #ffd700);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            display: none;
+        }
+
+        .envelope-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.6);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Typing Effect */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 4s steps(40, end);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .opening-text {
+                font-size: 2rem;
+            }
+
+            .birthday-title {
+                font-size: 2.5rem;
+            }
+
+            .birthday-message {
+                font-size: 1.2rem;
+            }
+
+            .final-message {
+                font-size: 1.8rem;
+            }
+
+            .slide img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .opening-text {
+                font-size: 1.5rem;
+            }
+
+            .birthday-title {
+                font-size: 2rem;
+            }
+
+            .birthday-message {
+                font-size: 1rem;
+            }
+
+            .final-message {
+                font-size: 1.4rem;
+            }
+
+            .slide img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .envelope-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Section -->
+    <section class="section opening-section" id="opening">
+        <div class="opening-text">For Nabila Tercinta❤️</div>
+    </section>
+
+    <!-- Gift Box Section -->
+    <section class="section gift-section" id="gift-section">
+        <div class="gift-box" id="giftBox">
+            <div class="gift-box-base">
+                <div class="gift-box-ribbon-v"></div>
+                <div class="gift-box-ribbon-h"></div>
+            </div>
+            <div class="gift-box-lid">
+                <div class="gift-box-bow"></div>
+            </div>
+        </div>
+        <p class="gift-instruction">Klik untuk membukanya</p>
+    </section>
+
+    <!-- Birthday Message Section -->
+    <section class="section birthday-section" id="birthday-section">
+        <h1 class="birthday-title typewriter" id="birthdayTitle">Happy Birthday, Nabila!</h1>
+        <p class="birthday-message" data-aos="fade-up" data-aos-delay="2000">
+            Selamat ulang tahun untuk seseorang yang sangat istimewa! 🌸<br><br>
+            Semoga hari ini dan setiap hari selanjutnya dipenuhi dengan kebahagiaan, 
+            cinta, dan semua hal indah yang kamu impikan ya sayangg. Kamu adalah cahaya yang 
+            menerangi hari hari dan membuat semuanya terasa lebih berarti bagiku. ✨<br><br>
+            makasih yaa sayangg udah jadi bagian terpenting dalam hidup akuu. 
+            Selamat ulang tahun, sayanggg! 💕
+        </p>
+    </section>
+
+    <!-- Slideshow Section -->
+    <section class="section slideshow-section" id="slideshow-section">
+        <div class="slideshow-container" data-aos="zoom-in">
+            <div class="slide active">
+                <img src="bn3.jpg" alt="Memory 1">
+                <p class="slide-caption">Kenangan indah pertama kita ✨</p>
+            </div>
+            <div class="slide">
+                <img src="bn4.jpg" alt="Memory 2">
+                <p class="slide-caption">Pertama kali di Saparasa 💕</p>
+            </div>
+            <div class="slide">
+                <img src="bn2.jpg" alt="Memory 3">
+                <p class="slide-caption">Foto terunik yang pernah kita buat 😊</p>
+            </div>
+            <div class="slide">
+                <img src="bn1.jpg" alt="Memory 4">
+                <p class="slide-caption">Pertama kali Photobooth 🌈</p>
+            </div>
+            <div class="slide">
+                <img src="bn5.jpg" alt="Memory 5">
+                <p class="slide-caption">Momen spesial yang selalu dikenang 🎈</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="section final-section" id="final-section">
+        <div class="stars" id="stars"></div>
+        <p class="final-message typewriter" id="finalMessage">
+            Happy Birthday, my shining star! 🌟✨
+        </p>
+    </section>
+
+    <!-- Secret Letter Modal -->
+    <div id="letterModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-envelope-open-text"></i> Surat Rahasia</h2>
+            <p>
+                Nabila tersayang,<br><br>
+                
+                Ada begitu banyak hal yang ingin kukatakan, namun kata kata 
+                terkadang terasa tidak cukup untuk mengungkapkan perasaan ini. 
+                Kamu adalah hadiah terindah yang pernah hadir dalam hidupku.<br><br>
+                
+                Setiap hari bersamamu adalah petualangan baru yang penuh dengan 
+                kebahagiaan. Senyummu adalah matahari yang menerangi hari hariku, 
+                dan tawamu adalah musik terindah yang pernah kudengar.<br><br>
+                
+                Di hari istimewa ini, aku hanya ingin kamu tahu betapa bersyukurnya 
+                aku memilikimu. Semoga tahun baru ini membawa lebih banyak kebahagiaan, 
+                kesehatan, dan semua impian indahmu menjadi kenyataan.<br><br>
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Envelope Button -->
+    <button class="envelope-btn" id="envelopeBtn">
+        <i class="fas fa-envelope"></i>
+    </button>
+
+    <!-- AOS Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Variables
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const sections = document.querySelectorAll('.section');
+        let currentSection = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(showGiftSection, 3000);
+        });
+
+        // Show gift section
+        function showGiftSection() {
+            sections[currentSection].style.display = 'none';
+            currentSection++;
+            sections[currentSection].style.display = 'flex';
+        }
+
+        // Gift box click handler
+        document.getElementById('giftBox').addEventListener('click', function() {
+            this.classList.add('opened');
+            createConfetti();
+            
+            setTimeout(() => {
+                showBirthdaySection();
+            }, 1000);
+        });
+
+        // Show birthday section
+        function showBirthdaySection() {
+            sections[currentSection].style.display = 'none';
+            currentSection++;
+            sections[currentSection].style.display = 'flex';
+            
+            setTimeout(() => {
+                showSlideshowSection();
+            }, 13000);
+        }
+
+        // Show slideshow section
+        function showSlideshowSection() {
+            sections[currentSection].style.display = 'none';
+            currentSection++;
+            sections[currentSection].style.display = 'flex';
+            
+            // Start slideshow
+            setInterval(nextSlide, 4000);
+            
+            setTimeout(() => {
+                showFinalSection();
+            }, 20000);
+        }
+
+        // Show final section
+        function showFinalSection() {
+            sections[currentSection].style.display = 'none';
+            currentSection++;
+            sections[currentSection].style.display = 'flex';
+            
+            createStars();
+            document.getElementById('envelopeBtn').style.display = 'block';
+        }
+
+        // Slideshow functions
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffd700', '#ff8fab', '#ffc1cc', '#fff'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('letterModal');
+        const envelopeBtn = document.getElementById('envelopeBtn');
+        const closeBtn = document.querySelector('.close');
+
+        envelopeBtn.addEventListener('click', () => {
+            modal.style.display = 'block';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Add floating hearts occasionally
+        setInterval(() => {
+            if (currentSection >= 2) {
+                createFloatingHeart();
+            }
+        }, 3000);
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '999';
+            heart.style.animation = 'confetti-fall 4s linear forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
